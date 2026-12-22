@@ -23,6 +23,7 @@ tmp/
 *.mov
 !art/**
 !audio/music/*.flac
+!audio/voice_refs/*.wav
 !episodes/ep01_the_glass_garden/ep01_the_glass_garden_ref.mp4
 
 # OS & editor files

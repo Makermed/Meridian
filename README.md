@@ -11,7 +11,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-F5A623?style=for-the-badge" alt="License: MIT" /></a>
   <a href="./docs/SHOW_BIBLE.md"><img src="https://img.shields.io/badge/Format-Open--Source%20TV-1F6FEB?style=for-the-badge" alt="Format: Open-Source TV" /></a>
   <a href="./docs/CREATIVE_GUIDELINES.md"><img src="https://img.shields.io/badge/Audience-Ages%208--12%20%26%20Family-2EA043?style=for-the-badge" alt="Audience: Ages 8-12 &amp; Family" /></a>
-  <a href="./docs/VOICES.md"><img src="https://img.shields.io/badge/Voices-Kokoro--82M%20%26%20MiniMax-8957E5?style=for-the-badge" alt="Voices: Kokoro-82M &amp; MiniMax" /></a>
+  <a href="./docs/VOICES.md"><img src="https://img.shields.io/badge/Voices-Qwen3--TTS%20%2B%20Chatterbox%20%2B%20Kokoro-8957E5?style=for-the-badge" alt="Voices: Qwen3-TTS + Chatterbox + Kokoro" /></a>
   <a href="./docs/PRODUCTION_PROCESS.md"><img src="https://img.shields.io/badge/1080p-CPU%20Lanczos%20%2B%20CAS-0EA5E9?style=for-the-badge" alt="1080p: CPU Lanczos + CAS" /></a>
 </p>
 
@@ -140,7 +140,7 @@ We believe open-source entertainment requires **complete transparency into every
 | **Writing & Anti-AI Linting** | Single-Source-of-Truth Python script + automated **Anti-AI Dialogue Linter** rejecting LLM clichés (`"not X, it's Y"`, `"tapestry"`, em-dashes) & enforcing human contractions vs. Ori's formal speech | [`starter-kit/episode_template.py`](./starter-kit/episode_template.py) · [`lint_dialogue.py`](./starter-kit/lint_dialogue.py) |
 | **Blind-Viewer QA** | **4-Level Blind-Viewer Review Protocol** (Blind Script Reader → Blind Storyboard → Blind External Video Watcher → Surgical Retake Loop) to eliminate author blindness | [`starter-kit/REVIEW_GATES.md`](./starter-kit/REVIEW_GATES.md) |
 | **Visual Continuity** | Locked Pass-1 character & vehicle sheets (`<= 5` visual references per shot), closed lips & off-camera eyelines on Frame-0, Style A warm painterly 2.5D gouache | 29 locked visual files in [`art/`](./art/README.md) |
-| **Cast Voices** | Standardized voice profiles using **Kokoro-82M** (open-weights Apache-2.0 local TTS at `$0`) & **MiniMax Speech** system presets + Chatterbox/Kokoro harmonic sheen for Ori | [`docs/VOICES.md`](./docs/VOICES.md) · [`audio/voices.json`](./audio/voices.json) · [`generate_voices.py`](./starter-kit/generate_voices.py) |
+| **Cast Voices** | Auditioned **100% open-weights `$0` local cast**: **Qwen3-TTS-1.7B-VoiceDesign** (Apache-2.0), **Chatterbox** (MIT prompted from 8 included open WAVs in `audio/voice_refs/`), and **Kokoro-82M** (Apache-2.0 CPU fallback) | [`docs/VOICES.md`](./docs/VOICES.md) · [`audio/voices.json`](./audio/voices.json) · [`audio/voice_refs/`](./audio/voice_refs/README.md) · [`generate_voices.py`](./starter-kit/generate_voices.py) |
 | **Original Music** | 8 custom 48 kHz stereo lossless `.flac` orchestral-synth cues created with ACE Music V1 Flash for 5-bus mixing (`-26 LUFS` bed, `-10 dB` ducked under dialogue) | All 8 `.flac` cues in [`audio/music/`](./audio/music/README.md) |
 | **Video Model (RTX 4090)** | **MiniMax H3 FL2VA** (`INT8 ConvRot` + `8-step Turbo LoRA`, NVFP4 Qwen3-VL text encoder) running locally in **ComfyUI v0.45.0** on a single **24 GB RTX 4090** (`768×448` `24 fps`, `~48 s` median/shot, `8` steps `res_multistep`) + CPU Blender 4.5 LTS previs strictly for 3D choreography | Full RTX 4090 setup, checkpoints & launch flags in [`docs/PRODUCTION_PROCESS.md`](./docs/PRODUCTION_PROCESS.md#2-exact-rtx-4090-video-model--comfyui-setup-minimax-h3-fl2va) |
 | **5-Bus Audio Mastering** | FFmpeg 5-bus mix (Dialogue, Ambience, SFX, Music, Dedicated Vehicle Bus) audited to `-16.2 LUFS`, `-1.7 dBTP`, `0` clipped samples, `0`-sample WAV drift | Mixing & audit specs in [`docs/PRODUCTION_PROCESS.md`](./docs/PRODUCTION_PROCESS.md) |
@@ -163,11 +163,11 @@ python3 starter-kit/episode_template.py
 # 3. Run the standalone Anti-AI Dialogue & Subtitle Linter on any script, spec, or .srt
 python3 starter-kit/lint_dialogue.py starter-kit/out/audio_spec.json
 
-# 4. Generate cast dialogue locally with open-weights Kokoro-82M ($0) or MiniMax Speech
+# 4. Generate cast dialogue locally at $0 (auto = locked Qwen3-TTS + Chatterbox + Kokoro cast; or --engine kokoro for CPU-only)
 python3 starter-kit/generate_voices.py \
   --spec starter-kit/out/audio_spec.json \
   --voices audio/voices.json \
-  --engine kokoro \
+  --engine auto \
   --out-dir starter-kit/out/voices
 
 # 5. Upscale finished 768x432 clips to canonical 1080p (CPU-only, Lanczos + CAS 0.18)
@@ -225,9 +225,9 @@ See [starter-kit/README.md](./starter-kit/README.md) for the complete end-to-end
 | [docs/SHOW_BIBLE.md](./docs/SHOW_BIBLE.md) | Universe lore, Future Earth, *CSV Meridian*, cultures, The Loom & Varkh Brood, Season 1 roadmap |
 | [docs/CHARACTER_PROFILES.md](./docs/CHARACTER_PROFILES.md) | Detailed character bibles, leadership dynamics, dialogue voice & visual lock checklists |
 | [docs/PRODUCTION_PROCESS.md](./docs/PRODUCTION_PROCESS.md) | Full transparency: pipeline architecture, AI & CPU stack, 4 Blind Gates, 1080p benchmarks |
-| [docs/VOICES.md](./docs/VOICES.md) | Kokoro-82M & MiniMax Speech cast voice profiles + broadcast audio QA |
+| [docs/VOICES.md](./docs/VOICES.md) | Auditioned open-weights voice cast (Qwen3-TTS + Chatterbox MIT + Kokoro-82M) & broadcast audio QA |
 | [art/](./art/README.md) | 7 concept paintings, 4 schematic plates, 11 character sheets, *Kestrel* turnaround, 5 set locks & Ep 1 contact sheet |
-| [audio/](./audio/voices.json) | `voices.json` machine config + 8 lossless 48 kHz stereo `.flac` music cues in [audio/music/](./audio/music/README.md) |
+| [audio/](./audio/voices.json) | `voices.json` config, 8 MIT/Apache-2.0 reference WAVs in [audio/voice_refs/](./audio/voice_refs/README.md), and 8 lossless `.flac` music cues in [audio/music/](./audio/music/README.md) |
 | [episodes/ep01_the_glass_garden/](./episodes/ep01_the_glass_garden/README.md) | Playable 720p reference cut (`83.3 MiB` MP4), complete 74-shot reference script & 165-cue `.srt` subtitles from *Episode 1: The Glass Garden* |
 | [starter-kit/](./starter-kit/README.md) | Runnable SSOT episode template, Anti-AI Dialogue Linter, Kokoro/MiniMax TTS script, 1080p upscaler & Blind Gate prompts |
 

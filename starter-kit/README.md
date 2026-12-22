@@ -10,7 +10,7 @@ Everything you need to go from a blank idea to a linted shooting script, voiced 
 |---|---|
 | [`episode_template.py`](./episode_template.py) | Runnable Single-Source-of-Truth (SSOT) episode template. Define your characters, setups, dialogue, SFX, music, and shot table once; run it to validate integrity, run the Anti-AI Dialogue Linter, and export `SCRIPT.md`, `shots.json`, and `audio_spec.json`. |
 | [`lint_dialogue.py`](./lint_dialogue.py) | Standalone Anti-AI Dialogue Linter & Subtitle Validator. Works on `.json` (`audio_spec.json`), `.md` (`SCRIPT.md`), or `.srt` subtitle files. Catches LLM clichés, em-dashes, catchphrase parodies, and `> 42`-char subtitle lines. |
-| [`generate_voices.py`](./generate_voices.py) | Cast voice generator supporting `--engine kokoro` (100% local open-weights Apache-2.0 Kokoro-82M) and `--engine minimax` (MiniMax Speech API), complete with automatic `-23 LUFS` 48 kHz mono normalization, Ori's harmonic sheen, and trailing cutoff detection. |
+| [`generate_voices.py`](./generate_voices.py) | Cast voice generator defaulting to `--engine auto` (each character's auditioned open-weights stack: **Qwen3-TTS VoiceDesign** + **Chatterbox MIT** + **Kokoro-82M** using `audio/voice_refs/*.wav`), plus `--engine kokoro` (lightweight CPU-only) and `--engine minimax`, with automatic `-23 LUFS` 48 kHz mono normalization, Ori's harmonic sheen, and trailing cutoff detection. |
 | [`upscale_1080p.sh`](./upscale_1080p.sh) | Locked canonical CPU-only FFmpeg `Lanczos + CAS 0.18` 1080p upscaler (`768×432` → `1920×1080`, `bt709`, `CRF 14`) plus final loudness/clipping audit commands. |
 | [`REVIEW_GATES.md`](./REVIEW_GATES.md) | Copy-pasteable prompt templates for running Blind Review Gates 1–4 before and after rendering. |
 
@@ -40,11 +40,22 @@ python3 starter-kit/lint_dialogue.py episodes/ep01_the_glass_garden/subtitles_en
 ### 3. Run Gate 1 Blind Script Review (Before Spending Art/Render Time)
 Give **only** `SCRIPT.md` to a friend or fresh AI reviewer using the Gate 1 prompt in [`REVIEW_GATES.md`](./REVIEW_GATES.md). Fix every *"Who is that?"*, *"Where are we?"*, or *"How did they get there?"* jump until Cold-Viewer Clarity reaches `>= 9.0/10`.
 
-### 4. Generate Cast Voices (Local `$0` Kokoro-82M or MiniMax Speech)
-**Option A — Local Open-Weights Kokoro-82M (`$0` cost, no API keys):**
+### 4. Generate Cast Voices (100% Open-Weights `$0` Local Stack)
+**Option A — Auditioned Multi-Engine Open-Weights Cast (`--engine auto`, Recommended · `$0` Local):**
+Uses each character's locked open-weights model (**Qwen3-TTS-1.7B-VoiceDesign** Apache-2.0 for Prescott/Bram/Kiran/Tavi/Ori, **Chatterbox MIT** prompted from [`../audio/voice_refs/`](../audio/voice_refs/README.md) for Hank/Linnea/Seren, and **Kokoro-82M** for Thal/Vorn):
+```bash
+pip install qwen-tts chatterbox-tts kokoro soundfile numpy torch
+# Requires ffmpeg on PATH
+python3 starter-kit/generate_voices.py \
+  --spec starter-kit/out/audio_spec.json \
+  --voices audio/voices.json \
+  --engine auto \
+  --out-dir starter-kit/out/voices
+```
+
+**Option B — Lightweight CPU-Only Open-Weights (`--engine kokoro`, `$0` Cost, No GPU):**
 ```bash
 pip install kokoro soundfile numpy
-# Requires ffmpeg on PATH
 python3 starter-kit/generate_voices.py \
   --spec starter-kit/out/audio_spec.json \
   --voices audio/voices.json \
@@ -52,7 +63,7 @@ python3 starter-kit/generate_voices.py \
   --out-dir starter-kit/out/voices
 ```
 
-**Option B — MiniMax Speech Cloud API:**
+**Option C — Optional MiniMax Speech Cloud API (`--engine minimax`):**
 ```bash
 export MINIMAX_API_KEY="your-api-key"
 python3 starter-kit/generate_voices.py \

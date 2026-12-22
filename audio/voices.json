@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "show": "MERIDIAN",
   "license": "MIT",
-  "notes": "Cast voice presets for local open-weights Kokoro-82M (Apache-2.0) and MiniMax Speech official system voice IDs. All lines normalize to -23 LUFS, 48 kHz mono 16-bit WAV.",
+  "notes": "Auditioned 100% open-weights cast voice roster ($0 local). Each character locks a primary open-weights engine (Qwen3-TTS-12Hz-1.7B-VoiceDesign Apache-2.0, Chatterbox MIT prompted from Apache-2.0 Qwen3-TTS reference WAVs in audio/voice_refs/, or Kokoro-82M Apache-2.0), plus CPU-only Kokoro-82M and optional MiniMax Speech fallbacks. All lines normalize to -23 LUFS, 48 kHz mono 16-bit WAV.",
   "audio_target": {
     "sample_rate": 48000,
     "channels": 1,
@@ -16,9 +16,23 @@
     "prescott": {
       "display_name": "Capt. Will Prescott",
       "cadence": "Natural contractions; warm, steady, quietly daring command tone",
+      "primary_engine": "qwen3_tts",
+      "qwen3_tts": {
+        "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "language": "English",
+        "instruct": "A lean, perceptive 40-year-old male starship captain with a calm, steady American baritone, quiet daring, clear measured diction, and natural warmth without swagger.",
+        "seed": 4242,
+        "ref_audio": "audio/voice_refs/prescott_ref.wav"
+      },
+      "chatterbox": {
+        "ref_audio": "audio/voice_refs/prescott_ref.wav",
+        "exaggeration": 0.55,
+        "cfg_weight": 0.5,
+        "seed": 4242
+      },
       "kokoro": {
         "lang_code": "a",
-        "voice": "am_michael",
+        "voice": "am_eric",
         "speed": 0.98,
         "semitone_shift": 0.0
       },
@@ -34,6 +48,20 @@
     "seren": {
       "display_name": "Cmdr. Seren Vael",
       "cadence": "Crisp, poised, razor-dry analytical precision",
+      "primary_engine": "chatterbox",
+      "chatterbox": {
+        "ref_audio": "audio/voice_refs/seren_ref.wav",
+        "exaggeration": 0.55,
+        "cfg_weight": 0.5,
+        "seed": 4242
+      },
+      "qwen3_tts": {
+        "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "language": "English",
+        "instruct": "A poised, impeccably composed late-30s woman science officer with a crisp refined British-leaning cadence, cool analytical precision, and subtle razor-dry wit.",
+        "seed": 4242,
+        "ref_audio": "audio/voice_refs/seren_ref.wav"
+      },
       "kokoro": {
         "lang_code": "b",
         "voice": "bf_emma",
@@ -51,7 +79,21 @@
     },
     "hank": {
       "display_name": "Dr. Hank Beaumont",
-      "cadence": "Natural contractions; warm, blunt, big-hearted Southern physician",
+      "cadence": "Natural contractions; warm, refined, blunt Southern physician",
+      "primary_engine": "chatterbox",
+      "chatterbox": {
+        "ref_audio": "audio/voice_refs/hank_ref.wav",
+        "exaggeration": 0.65,
+        "cfg_weight": 0.4,
+        "seed": 4242
+      },
+      "qwen3_tts": {
+        "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "language": "English",
+        "instruct": "A warm, refined, articulate 41-year-old African American male physician with a gentle Southern cadence, rich resonant baritone, calm dignity, and crisp clear diction.",
+        "seed": 4242,
+        "ref_audio": "audio/voice_refs/hank_ref.wav"
+      },
       "kokoro": {
         "lang_code": "a",
         "voice": "am_fenrir",
@@ -70,10 +112,24 @@
     },
     "lin": {
       "display_name": "Lt. Cmdr. Linnea Sato",
-      "cadence": "Natural contractions; brisk, confident, quick-smiling test pilot",
+      "cadence": "Natural contractions; enthusiastic, bright-spirited, confident test pilot",
+      "primary_engine": "chatterbox",
+      "chatterbox": {
+        "ref_audio": "audio/voice_refs/lin_ref.wav",
+        "exaggeration": 0.8,
+        "cfg_weight": 0.35,
+        "seed": 4242
+      },
+      "qwen3_tts": {
+        "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "language": "English",
+        "instruct": "An enthusiastic, bright-spirited 32-year-old female starship test pilot with an audible grin, lively energetic cadence, crisp quick delivery, and fearless adventurous joy.",
+        "seed": 4242,
+        "ref_audio": "audio/voice_refs/lin_ref.wav"
+      },
       "kokoro": {
         "lang_code": "a",
-        "voice": "af_bella",
+        "voice": "af_jessica",
         "speed": 1.02,
         "semitone_shift": 0.0
       },
@@ -88,10 +144,24 @@
     },
     "bram": {
       "display_name": "Chief Bram Torv",
-      "cadence": "Natural contractions; deep, resonant, hearty Korrak engineer",
+      "cadence": "Natural contractions; deep, booming, hearty Korrak engineer",
+      "primary_engine": "qwen3_tts",
+      "qwen3_tts": {
+        "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "language": "English",
+        "instruct": "A broad, hearty 42-year-old chief engineer with a deep booming resonant bass-baritone, warm jovial energy, and sturdy craftsman grit.",
+        "seed": 101,
+        "ref_audio": "audio/voice_refs/bram_ref.wav"
+      },
+      "chatterbox": {
+        "ref_audio": "audio/voice_refs/bram_ref.wav",
+        "exaggeration": 0.55,
+        "cfg_weight": 0.5,
+        "seed": 4242
+      },
       "kokoro": {
-        "lang_code": "b",
-        "voice": "bm_george",
+        "lang_code": "a",
+        "voice": "am_onyx",
         "speed": 0.95,
         "semitone_shift": -1.5
       },
@@ -107,6 +177,20 @@
     "kiran": {
       "display_name": "Kiran Malik",
       "cadence": "Natural contractions; bright, curious, observant 12-year-old boy",
+      "primary_engine": "qwen3_tts",
+      "qwen3_tts": {
+        "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "language": "English",
+        "instruct": "A bright, curious, enthusiastic 12-year-old boy with a clear youthful voice, quick observant excitement, and genuine scientific wonder.",
+        "seed": 4242,
+        "ref_audio": "audio/voice_refs/kiran_ref.wav"
+      },
+      "chatterbox": {
+        "ref_audio": "audio/voice_refs/kiran_ref.wav",
+        "exaggeration": 0.55,
+        "cfg_weight": 0.5,
+        "seed": 4242
+      },
       "kokoro": {
         "lang_code": "a",
         "voice": "am_puck",
@@ -125,6 +209,20 @@
     "tavi": {
       "display_name": "Tavi Korr",
       "cadence": "Natural contractions; fearless, funny, spunky 11-year-old girl",
+      "primary_engine": "qwen3_tts",
+      "qwen3_tts": {
+        "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "language": "English",
+        "instruct": "A spunky, fearless, funny 11-year-old girl with a lively high-spirited youthful voice, quick punchy energy, and eager determination.",
+        "seed": 4242,
+        "ref_audio": "audio/voice_refs/tavi_ref.wav"
+      },
+      "chatterbox": {
+        "ref_audio": "audio/voice_refs/tavi_ref.wav",
+        "exaggeration": 0.55,
+        "cfg_weight": 0.5,
+        "seed": 4242
+      },
       "kokoro": {
         "lang_code": "a",
         "voice": "af_heart",
@@ -144,6 +242,14 @@
     "ori": {
       "display_name": "Ori (O.R.I.O.N.)",
       "cadence": "STRICTLY formal, uncontracted polite companion robot cadence",
+      "primary_engine": "qwen3_tts",
+      "qwen3_tts": {
+        "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "language": "English",
+        "instruct": "A polite, gentle, gender-neutral companion robot with crystal-clear uncontracted formal diction, friendly curious warmth, and slightly measured precision.",
+        "seed": 4242,
+        "ref_audio": "audio/voice_refs/ori_ref.wav"
+      },
       "kokoro": {
         "lang_code": "a",
         "voice": "af_alloy",
@@ -157,15 +263,15 @@
         "pitch": 2,
         "emotion": "neutral"
       },
-      "chatterbox_note": "Episode 1 voiced Ori using MIT-licensed local Chatterbox Turbo plus the subtle harmonic_robot filter below.",
       "fx": "harmonic_robot"
     },
     "thal": {
       "display_name": "Archon Thal",
       "cadence": "Formal, uncontracted, serene and unhurried",
+      "primary_engine": "kokoro",
       "kokoro": {
         "lang_code": "b",
-        "voice": "bm_fable",
+        "voice": "bm_george",
         "speed": 0.92,
         "semitone_shift": 0.0
       },
@@ -182,6 +288,7 @@
     "vorn": {
       "display_name": "Capt. Vorn",
       "cadence": "Gruff, proud Korrak salvage captain",
+      "primary_engine": "kokoro",
       "kokoro": {
         "lang_code": "b",
         "voice": "bm_george",
