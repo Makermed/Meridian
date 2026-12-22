@@ -1,0 +1,55 @@
+name: Submit a Community Episode
+description: Share a finished MERIDIAN episode, animatic, or complete blind-reviewed script for the community canon index.
+title: "[Episode]: "
+labels: ["episode", "community-canon"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking *CSV Meridian* to a new star! Fill out the details below so maintainers and community reviewers can watch, read, and index your episode.
+  - type: input
+    id: ep_title
+    attributes:
+      label: Episode Title
+      placeholder: "e.g., Episode 2: The Prime-Number Moon"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Release Stage
+      options:
+        - Finished Animated Episode (Video + Audio)
+        - Voiced Animatic / Storyboard Reel
+        - Complete Shooting Script (Gate 1 Blind-Reviewed)
+    validations:
+      required: true
+  - type: input
+    id: watch_url
+    attributes:
+      label: Watch Link or Pull Request Link
+      placeholder: "https://... (YouTube, PeerTube, or PR #)"
+    validations:
+      required: true
+  - type: textarea
+    id: premise
+    attributes:
+      label: Logline, Real Science Concept & Contemporary Allegory
+      description: What mystery does the crew encounter, what real STEM principle solves it, and what timeless allegory sits underneath?
+    validations:
+      required: true
+  - type: checkboxes
+    id: guidelines
+    attributes:
+      label: The Five MERIDIAN Creative Guidelines & Craft Checks
+      options:
+        - label: Celebrates solving problems as a team ethically with skills rooted in real science
+          required: true
+        - label: Celebrates exploration of the unknown mysteries of the universe
+          required: true
+        - label: Appropriate for children (ages 8–12 & family co-viewing)
+          required: true
+        - label: Consistent with established character personalities, cadences, and visual locks
+          required: true
+        - label: Passed `starter-kit/lint_dialogue.py` (0 errors) and released under the MIT License
+          required: true

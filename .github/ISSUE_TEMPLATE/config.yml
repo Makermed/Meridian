@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: MERIDIAN Writers' Room & Plot Discussions
+    url: https://github.com/Makermed/Meridian/discussions
+    about: Brainstorm Episode 2+ plots, contemporary allegories, lore questions, or share fan art & work-in-progress cuts!
+  - name: Production & Tech Q&A (TTS, RTX 4090, Blender, FFmpeg)
+    url: https://github.com/Makermed/Meridian/discussions/categories/q-a
+    about: Ask questions about Qwen3-TTS, Chatterbox, Kokoro-82M, ComfyUI MiniMax H3 FL2VA, or 1080p upscaling.

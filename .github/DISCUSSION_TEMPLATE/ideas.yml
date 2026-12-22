@@ -1,0 +1,37 @@
+title: "[Plot Pitch]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome to the **MERIDIAN Writers' Room**! Use this form to pitch an episode concept, test a scientific puzzle, or brainstorm a contemporary allegory with the community.
+  - type: input
+    id: title_idea
+    attributes:
+      label: Working Episode Title
+      placeholder: "e.g., The Drift-Market Bargain"
+    validations:
+      required: true
+  - type: textarea
+    id: hook
+    attributes:
+      label: Story Hook & Mystery
+      description: What unknown phenomenon, frontier world, or Cartographer/Varkh Brood/Loom thread pulls *CSV Meridian* in?
+    validations:
+      required: true
+  - type: textarea
+    id: science
+    attributes:
+      label: Real Science / STEM Principle
+      description: What real scientific reasoning (physics, biology, optics, acoustics, ecology, math) helps the crew solve it—and what honest wrong hypothesis gets tested along the way?
+    validations:
+      required: true
+  - type: textarea
+    id: allegory
+    attributes:
+      label: Contemporary Allegory & Three-Point Compass Dilemma
+      description: What real-world question does the story explore through timeless sci-fi allegory, and how do Prescott (daring), Seren (rigor), and Hank (conscience) see it differently?
+  - type: textarea
+    id: kid_arc
+    attributes:
+      label: Young Explorer Spotlight (Kiran, Tavi, or Ori)
+      description: How do the apprentices earn trust through observation, curiosity, or craftsmanship?

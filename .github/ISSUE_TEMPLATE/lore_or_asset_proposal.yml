@@ -1,0 +1,33 @@
+name: Propose Lore, Art, Music, or Tooling
+description: Suggest a new planet, alien culture, prop turnaround, lossless music cue, subtitle language, or starter-kit tool.
+title: "[Proposal]: "
+labels: ["proposal"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Proposal Category
+      options:
+        - World / Planet / Alien Culture Lore
+        - Art / Character Sheet / Prop / Set Lock
+        - Music Cue / SFX / Open-Weights Voice Improvement
+        - Starter Kit / Linter / Production Pipeline Tool
+        - Non-English Subtitle Track
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Proposal Details
+      description: Describe what you'd like to add or improve, and how it fits the optimistic, science-driven spirit of MERIDIAN.
+    validations:
+      required: true
+  - type: checkboxes
+    id: license_check
+    attributes:
+      label: License & Guidelines
+      options:
+        - label: Fits ages 8–12 & family tone and preserves established canon continuity
+          required: true
+        - label: Submitted under the MIT License
+          required: true

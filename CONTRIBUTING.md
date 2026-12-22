@@ -16,8 +16,14 @@ Want your episode script, character turnaround, new alien species, music cue, pi
 - **Original Episode Scripts** (using `starter-kit/episode_template.py`) that pass `starter-kit/lint_dialogue.py` and Gate 1 Blind Script Review.
 - **New Original Music Cues** (48 kHz stereo lossless `.flac` or `.wav`) written in the warm orchestral-synth sonic palette of *MERIDIAN* and contributed under MIT.
 - **New Location References, Alien Cultures & Prop Sheets** painted in **Style A (Warm Painterly 2.5D)** with zero readable text/watermarks.
-- **Pipeline Improvements** — better local Kokoro-82M / Chatterbox voice presets, Blender previs rigs, FFmpeg 5-bus mixing templates, subtitle tools, or non-English subtitle translations!
+- **Pipeline Improvements** — better local Qwen3-TTS / Chatterbox / Kokoro-82M voice tooling, Blender previs rigs, FFmpeg 5-bus mixing templates, subtitle tools, or non-English subtitle translations!
 - **Community Episode Index Entries** — links to completed fan/indie episodes that honor the Five Guidelines.
+
+### 3. Join the Writers' Room (GitHub Discussions)
+Have an idea for Episode 2+, a contemporary allegory, a lore question, or a work-in-progress animatic? Start a thread in **[GitHub Discussions](https://github.com/Makermed/Meridian/discussions)**:
+- **Ideas (Plot Pitches):** Pitch episode concepts, STEM puzzles, and Three-Point Compass dilemmas using our structured Plot Pitch form.
+- **Show and Tell:** Share finished cuts, fan art, voice reels, or music remixes.
+- **Q&A:** Ask technical questions about Qwen3-TTS, Chatterbox, Kokoro-82M, the RTX 4090 ComfyUI setup, Blender previs, or FFmpeg mastering.
 
 ---
 
