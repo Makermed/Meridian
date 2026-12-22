@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets & local environment
+.env
+.env.*
+*.key
+*.pem
+
+# Generated episode scratch outputs & renders
+build/
+out/
+renders/
+work/
+tmp/
+*.wav
+*.mp4
+*.mkv
+*.mov
+!art/**
+!audio/music/*.flac
+!episodes/ep01_the_glass_garden/ep01_the_glass_garden_ref.mp4
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

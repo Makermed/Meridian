@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "show": "MERIDIAN",
+  "license": "MIT",
+  "notes": "Cast voice presets for local open-weights Kokoro-82M (Apache-2.0) and MiniMax Speech official system voice IDs. All lines normalize to -23 LUFS, 48 kHz mono 16-bit WAV.",
+  "audio_target": {
+    "sample_rate": 48000,
+    "channels": 1,
+    "target_lufs": -23.0,
+    "limiter_dbfs": -3.0,
+    "trailing_pad_ms": 80,
+    "trailing_fade_ms": 90,
+    "cutoff_rms_threshold_dbfs": -28.0
+  },
+  "cast": {
+    "prescott": {
+      "display_name": "Capt. Will Prescott",
+      "cadence": "Natural contractions; warm, steady, quietly daring command tone",
+      "kokoro": {
+        "lang_code": "a",
+        "voice": "am_michael",
+        "speed": 0.98,
+        "semitone_shift": 0.0
+      },
+      "minimax": {
+        "model": "speech-02-hd",
+        "voice_id": "English_Trustworth_Man",
+        "speed": 0.98,
+        "pitch": 0,
+        "emotion": "neutral"
+      },
+      "fx": null
+    },
+    "seren": {
+      "display_name": "Cmdr. Seren Vael",
+      "cadence": "Crisp, poised, razor-dry analytical precision",
+      "kokoro": {
+        "lang_code": "b",
+        "voice": "bf_emma",
+        "speed": 0.96,
+        "semitone_shift": 0.0
+      },
+      "minimax": {
+        "model": "speech-02-hd",
+        "voice_id": "English_CalmWoman",
+        "speed": 0.96,
+        "pitch": 0,
+        "emotion": "neutral"
+      },
+      "fx": null
+    },
+    "hank": {
+      "display_name": "Dr. Hank Beaumont",
+      "cadence": "Natural contractions; warm, blunt, big-hearted Southern physician",
+      "kokoro": {
+        "lang_code": "a",
+        "voice": "am_fenrir",
+        "speed": 0.98,
+        "semitone_shift": 0.0
+      },
+      "minimax": {
+        "model": "speech-02-hd",
+        "voice_id": "English_Steadymentor",
+        "alt_voice_id": "English_FriendlyPerson",
+        "speed": 0.99,
+        "pitch": 0,
+        "emotion": "neutral"
+      },
+      "fx": null
+    },
+    "lin": {
+      "display_name": "Lt. Cmdr. Linnea Sato",
+      "cadence": "Natural contractions; brisk, confident, quick-smiling test pilot",
+      "kokoro": {
+        "lang_code": "a",
+        "voice": "af_bella",
+        "speed": 1.02,
+        "semitone_shift": 0.0
+      },
+      "minimax": {
+        "model": "speech-02-hd",
+        "voice_id": "English_Upbeat_Woman",
+        "speed": 1.02,
+        "pitch": 0,
+        "emotion": "happy"
+      },
+      "fx": null
+    },
+    "bram": {
+      "display_name": "Chief Bram Torv",
+      "cadence": "Natural contractions; deep, resonant, hearty Korrak engineer",
+      "kokoro": {
+        "lang_code": "b",
+        "voice": "bm_george",
+        "speed": 0.95,
+        "semitone_shift": -1.5
+      },
+      "minimax": {
+        "model": "speech-02-hd",
+        "voice_id": "English_ManWithDeepVoice",
+        "speed": 0.96,
+        "pitch": -1,
+        "emotion": "neutral"
+      },
+      "fx": null
+    },
+    "kiran": {
+      "display_name": "Kiran Malik",
+      "cadence": "Natural contractions; bright, curious, observant 12-year-old boy",
+      "kokoro": {
+        "lang_code": "a",
+        "voice": "am_puck",
+        "speed": 1.04,
+        "semitone_shift": 2.0
+      },
+      "minimax": {
+        "model": "speech-02-hd",
+        "voice_id": "English_SadTeen",
+        "speed": 1.03,
+        "pitch": 2,
+        "emotion": "neutral"
+      },
+      "fx": null
+    },
+    "tavi": {
+      "display_name": "Tavi Korr",
+      "cadence": "Natural contractions; fearless, funny, spunky 11-year-old girl",
+      "kokoro": {
+        "lang_code": "a",
+        "voice": "af_heart",
+        "alt_voice": "af_nova",
+        "speed": 1.06,
+        "semitone_shift": 2.0
+      },
+      "minimax": {
+        "model": "speech-02-hd",
+        "voice_id": "English_PlayfulGirl",
+        "speed": 1.04,
+        "pitch": 1,
+        "emotion": "happy"
+      },
+      "fx": null
+    },
+    "ori": {
+      "display_name": "Ori (O.R.I.O.N.)",
+      "cadence": "STRICTLY formal, uncontracted polite companion robot cadence",
+      "kokoro": {
+        "lang_code": "a",
+        "voice": "af_alloy",
+        "speed": 0.96,
+        "semitone_shift": 1.0
+      },
+      "minimax": {
+        "model": "speech-02-hd",
+        "voice_id": "English_Soft-spokenGirl",
+        "speed": 0.95,
+        "pitch": 2,
+        "emotion": "neutral"
+      },
+      "chatterbox_note": "Episode 1 voiced Ori using MIT-licensed local Chatterbox Turbo plus the subtle harmonic_robot filter below.",
+      "fx": "harmonic_robot"
+    },
+    "thal": {
+      "display_name": "Archon Thal",
+      "cadence": "Formal, uncontracted, serene and unhurried",
+      "kokoro": {
+        "lang_code": "b",
+        "voice": "bm_fable",
+        "speed": 0.92,
+        "semitone_shift": 0.0
+      },
+      "minimax": {
+        "model": "speech-02-hd",
+        "voice_id": "English_WiseScholar",
+        "alt_voice_id": "English_Deep-VoicedGentleman",
+        "speed": 0.92,
+        "pitch": 0,
+        "emotion": "neutral"
+      },
+      "fx": null
+    },
+    "vorn": {
+      "display_name": "Capt. Vorn",
+      "cadence": "Gruff, proud Korrak salvage captain",
+      "kokoro": {
+        "lang_code": "b",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "semitone_shift": -2.5
+      },
+      "minimax": {
+        "model": "speech-02-hd",
+        "voice_id": "English_PassionateWarrior",
+        "speed": 0.96,
+        "pitch": -2,
+        "emotion": "neutral"
+      },
+      "fx": null
+    }
+  }
+}
